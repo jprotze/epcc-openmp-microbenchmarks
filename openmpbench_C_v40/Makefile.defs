@@ -1,6 +1,6 @@
 
-CC=cc
-CFLAGS = -fopenmp 
+CC=gcc
+CFLAGS = -fopenmp -O3 -march=native
 LDFLAGS = -fopenmp  
 CPPFLAGS = -E 
 LIBS = -lm  

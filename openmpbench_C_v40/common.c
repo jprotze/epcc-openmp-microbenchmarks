@@ -85,10 +85,17 @@ void parse_args(int argc, char *argv[]) {
     // Parse the parameters
     int arg;
     for (arg = 1; arg < argc; arg++) {
-	if (strcmp(argv[arg], "--delay-time") == 0.0) {
+	if (strcmp(argv[arg], "--delay-time") == 0) {
 	    delaytime = atof(argv[++arg]);
 	    if (delaytime == 0.0) {
 		printf("Invalid float:--delay-time: %s\n", argv[arg]);
+		usage(argv);
+		exit(EXIT_FAILURE);
+	    }
+	} else if (strcmp(argv[arg], "--delay-length") == 0) {
+	    delaylength = atoi(argv[++arg]);
+	    if (delaytime == 0) {
+		printf("Invalid value:--delay-length: %s\n", argv[arg]);
 		usage(argv);
 		exit(EXIT_FAILURE);
 	    }
@@ -329,7 +336,8 @@ void init(int argc, char **argv)
     if (delaytime == -1.0) {
 	delaytime = DEFAULT_DELAY_TIME;
     }
-    delaylength = getdelaylengthfromtime(delaytime); 
+    if (delaylength == -1)
+        delaylength = getdelaylengthfromtime(delaytime); 
 
     times = malloc((outerreps) * sizeof(double));
 
